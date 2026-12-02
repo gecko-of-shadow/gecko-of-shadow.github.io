@@ -21,16 +21,16 @@
 <body>
 <main>
   <h1>Curlytail: Privacy Policy</h1>
-  <p><small>Date of this policy: 2026-11-26</small></p>
+  <p><small>Date of this policy: 2026-12-02</small></p>
 
   <p>This is the privacy policy of the Android app Curlytail. An earlier name of the app was Gecko TV.
-  Curlytail shows Twitch chat. This policy applies to the version of the app on Google Play.</p>
+  Curlytail shows Twitch chat and live streams. This policy applies to the version of the app on Google Play.</p>
 
   <div class="box">
     <p><strong>Summary</strong></p>
     <ul>
       <li>The developer has no server. The developer receives no data from the app.</li>
-      <li>The app has no ads, no ads software, no analytics and no crash reporter.</li>
+      <li>The app itself has no ads software, no analytics and no crash reporter. When you watch a stream, the official Twitch video player can play Twitch ads.</li>
       <li>The app sends data directly from your phone to Twitch and to a small number of other services. This policy names each one.</li>
       <li>Login with Twitch is optional.</li>
       <li>The app has one permission: internet access.</li>
@@ -55,15 +55,16 @@
     <li><strong>Emote and badge lists.</strong> The lists of the channels that you opened, and the emotes that you used recently.</li>
     <li><strong>A picture cache.</strong> Emote and badge pictures, so that they load faster.</li>
     <li><strong>A copy of a picture that you upload.</strong> The app makes a cleaned copy before the upload. The copy is in the cache of the app.</li>
-    <li><strong>Your block list,</strong> in a version of the app that has one.</li>
+    <li><strong>Your block list.</strong> Users that you block in the app stay hidden on your phone.</li>
+    <li><strong>Sign-in restore.</strong> When you log in on Google Play, the app stores your Twitch user id and login name (never your login token) in Android Credential Manager so a new phone can offer to sign you back in. Logging out or choosing &quot;Not now&quot; clears this key.</li>
   </ul>
   <p>The app does not keep a record of the chat messages that you read. The app has cloud backup turned off.
   If you move to a new phone with the Android transfer tool, Android can copy the settings and the lists.
   Android does not copy the login token.</p>
 
-  <h3>How to delete this data</h3>
+  <h3 id="delete">How to delete this data</h3>
   <ul>
-    <li><strong>Log out</strong> (Settings in the app). This removes the login token from the phone. The app also asks Twitch to cancel the token. To be sure, also do the step in section 8. The other data stays.</li>
+    <li><strong>Log out</strong> (Settings in the app). This removes the login token from the phone, clears the sign-in restore key, and clears any Twitch video player WebView cookies and web storage. The app also asks Twitch to cancel the token. To be sure, also do the step in section 8. Your local settings and lists stay.</li>
     <li><strong>Clear the app data</strong> (Android Settings, Apps, Curlytail, Storage, Clear storage). This removes all data of the app from the phone.</li>
     <li><strong>Uninstall the app.</strong> This also removes all data of the app from the phone.</li>
   </ul>
@@ -78,7 +79,7 @@
     <li><strong>Chat.</strong> When you open a chat, the app connects to the Twitch chat server and sends the channel name. If you are logged in, the app also sends your login token and your Twitch name. If you are not logged in, the connection is anonymous and read-only.</li>
     <li><strong>Messages that you send are public on Twitch.</strong> Twitch, the people in that chat and other services that read Twitch chat can see and keep them. The app cannot take a sent message back.</li>
     <li><strong>Login.</strong> If you log in, the app gets a code from Twitch. You enter the code on twitch.tv/activate in your browser. You give your Twitch password only to Twitch in the browser. The app never sees your password. Twitch then gives the app a login token.</li>
-    <li><strong>Twitch API.</strong> With the token, the app asks Twitch for your account name and id and for the channels that you follow. If you are a moderator and use the moderator tools, the app sends those actions to Twitch (for example a timeout, a ban or a deleted message) and receives moderator events.</li>
+    <li><strong>Twitch API.</strong> With the token, the app asks Twitch for your account name and id, your subscriber/follower emotes, and the channels that you follow. If you are a moderator and use the moderator tools, the app sends those actions to Twitch (for example a timeout, ban, unban, warning, deleted message, chat mode change, or blocked term) and receives AutoMod and moderator action events.</li>
     <li><strong>Pictures.</strong> The app loads Twitch emotes, badges and channel pictures from Twitch picture servers.</li>
   </ul>
   <p>Policy: <a href="https://legal.twitch.com/legal/privacy-notice/">Twitch Privacy Notice</a>.</p>
@@ -100,6 +101,11 @@
   When it is off, the chat starts empty and the app does not contact this service.</p>
   <p>Information and policy: <a href="https://recent-messages.robotty.de/">recent-messages.robotty.de</a>.</p>
 
+  <h3>Optional custom chat archive (only if you set one up)</h3>
+  <p>In Settings, you can optionally enter the HTTPS address and read key of your own chat archive server to load older
+  chat messages when recent-messages.robotty.de has no older lines. None is set up when you install the app, and no request
+  is sent unless you add one.</p>
+
   <h3>Picture hosts (only when you upload a picture)</h3>
   <p>You can upload a picture to put a link to it in chat. The app contacts a picture host only when you do this.
   You choose the host in Settings: uguu.se, litterbox.catbox.moe or tmpfiles.org.</p>
@@ -120,10 +126,11 @@
   report page of a user, and each link that you tap in chat. The browser and the site that you open get data
   by their own policies. A link in chat can go to any site.</p>
 
-  <h3>Twitch video player (a later version)</h3>
-  <p>The app has no video now. A later version will show streams in the official Twitch video player inside the app.
-  The player is a Twitch web page. Twitch will then receive the data that its player sends, and the player can store
-  Twitch cookies in the app. Ads of Twitch can play in that player. The developer will change this policy when that version is released.</p>
+  <h3>Twitch video player</h3>
+  <p>When you watch a live channel, the app loads the official Twitch embeddable video player inside an Android WebView.
+  The player is a Twitch web page: Twitch receives playback and device data by its own policy, can store Twitch cookies
+  and web storage inside the app's WebView while you watch, and plays Twitch stream ads. Curlytail does not modify or skip
+  those ads. Logging out of Curlytail clears all WebView cookies and web storage, and WebView data is excluded from Android backups.</p>
 
   <h2>5. Login is optional</h2>
   <p>You can read chat without a login. You need a Twitch login only to send messages, to see the channels that

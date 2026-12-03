@@ -56,9 +56,9 @@
     <li><strong>A picture cache.</strong> Emote and badge pictures, so that they load faster.</li>
     <li><strong>A copy of a picture that you upload.</strong> The app makes a cleaned copy before the upload. The copy is in the cache of the app.</li>
     <li><strong>Your block list.</strong> Users that you block in the app stay hidden on your phone.</li>
-    <li><strong>Sign-in restore.</strong> When you log in on Google Play, the app stores your Twitch user id and login name (never your login token) in Android Credential Manager so a new phone can offer to sign you back in. Logging out or choosing &quot;Not now&quot; clears this key.</li>
+    <li><strong>Sign-in restore.</strong> When you log in on Google Play, the app asks Android Credential Manager to store a restore key containing only your public Twitch user id and login name (never your login token) so a new phone can offer to sign you back in. When screen-lock cloud backup is enabled on your phone, Google Play Services backs up this key end-to-end encrypted; otherwise it stays for direct device-to-device transfer only. Logging out or choosing &quot;Not now&quot; deletes this key.</li>
   </ul>
-  <p>The app does not keep a record of the chat messages that you read. The app has cloud backup turned off.
+  <p>The app does not keep a record of the chat messages that you read. General Android cloud backup is turned off for the app.
   If you move to a new phone with the Android transfer tool, Android can copy the settings and the lists.
   Android does not copy the login token.</p>
 
@@ -131,6 +131,13 @@
   The player is a Twitch web page: Twitch receives playback and device data by its own policy, can store Twitch cookies
   and web storage inside the app's WebView while you watch, and plays Twitch stream ads. Curlytail does not modify or skip
   those ads. Logging out of Curlytail clears all WebView cookies and web storage, and WebView data is excluded from Android backups.</p>
+
+  <h3>Google Play Services (sign-in restore, Google Play version)</h3>
+  <p>On Google Play, when you log in with Twitch, Curlytail uses Android Credential Manager (powered by Google Play Services)
+  to store a sign-in restore key holding your Twitch user id and login name (never your login token). If your phone has
+  screen-lock cloud backup enabled, Google Play Services backs up that key end-to-end encrypted to your Google account so
+  you can be offered a quick re-login on a new phone. Policy:
+  <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
   <h2>5. Login is optional</h2>
   <p>You can read chat without a login. You need a Twitch login only to send messages, to see the channels that

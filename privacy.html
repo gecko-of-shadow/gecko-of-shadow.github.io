@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>Curlytail: Privacy Policy</h1>
-  <p><small>Date of this policy: 2026-12-02</small></p>
+  <p><small>Date of this policy: 2026-12-10</small></p>
 
   <p>This is the privacy policy of the Android app Curlytail. An earlier name of the app was Gecko TV.
   Curlytail shows Twitch chat and live streams. This policy applies to the version of the app on Google Play.</p>
@@ -50,7 +50,7 @@
   <p>The app keeps this data in its private storage on your phone:</p>
   <ul>
     <li><strong>The login token.</strong> Only if you log in. The app encrypts the token with a key in the Android Keystore. The token is not part of an Android backup or a transfer to a new phone.</li>
-    <li><strong>Your settings.</strong> For example the theme, the text size, the picture host you chose and your answer to its notice.</li>
+    <li><strong>Your settings.</strong> For example the theme, the text size, the picture host you chose, the keep time for tmp0.cc and your answer to the notice of each host.</li>
     <li><strong>Your chats.</strong> The chat that was open last, and your list of favourite channels.</li>
     <li><strong>Emote and badge lists.</strong> The lists of the channels that you opened, and the emotes that you used recently.</li>
     <li><strong>A picture cache.</strong> Emote and badge pictures, so that they load faster.</li>
@@ -108,17 +108,22 @@
 
   <h3>Picture hosts (only when you upload a picture)</h3>
   <p>You can upload a picture to put a link to it in chat. The app contacts a picture host only when you do this.
-  You choose the host in Settings: uguu.se, litterbox.catbox.moe or tmpfiles.org.</p>
+  You choose the host in Settings: tmp0.cc (the default), uguu.se or tmpfiles.org.
+  Before the first upload to a host, the app shows you the facts below for that host and asks you.</p>
   <ul>
     <li>Before the upload, the app removes the metadata of the picture, for example the location, the camera data and comments. The colour profile stays. If the app cannot remove the metadata, it does not upload the picture.</li>
     <li>The host receives the cleaned picture, your IP address and a header that names the app. The app gives the picture a random file name. The app does not send your Twitch name or your login token.</li>
-    <li>The host keeps the picture for a limited time: uguu.se 3 hours, tmpfiles.org 24 hours, litterbox 1 to 72 hours (you choose; the default is 12 hours). uguu.se and litterbox say that they store your IP address with the upload. The tmpfiles.org terms do not say if it stores the IP address.</li>
+    <li>The host keeps the picture for a limited time: tmp0.cc 1 hour to 3 days (you choose; the default is 12 hours), uguu.se 3 hours, tmpfiles.org 24 hours.</li>
+    <li>uguu.se and tmpfiles.org store your IP address. uguu.se says that it stores the IP address with the upload. The tmpfiles.org terms do not say, so the app treats it as a host that stores it.
+    tmp0.cc says that it does not store your IP address: it never writes the address to its database and keeps only a keyed hash of it in memory for a short time.</li>
+    <li>If the host does not answer, the app asks you before it sends the picture to the next host in the list. The app never sends a picture to a second host without your answer.</li>
     <li>The app cannot delete a picture from a host.</li>
     <li>Anyone who has the link can see the picture. When you send the link in chat, the link is public.</li>
   </ul>
   <p>Policies and rules:
+    <a href="https://tmp0.cc/">tmp0.cc</a> (privacy policy and terms at the foot of its page; what it keeps:
+    <a href="https://tmp0.cc/blog/what-we-count-and-what-we-throw-away">What we count, and what we throw away</a>),
     <a href="https://uguu.se/faq">uguu.se</a>,
-    <a href="https://litterbox.catbox.moe/faq.php">litterbox</a> (<a href="https://catbox.moe/legal.php">Catbox legal page</a>),
     <a href="https://tmpfiles.org/tos">tmpfiles.org</a>.</p>
 
   <h3>Your browser</h3>
@@ -175,7 +180,7 @@
   <p>For questions about this policy, write to: <a href="mailto:b.s.sloth@gmail.com">b.s.sloth@gmail.com</a></p>
 
   <p><small>Curlytail is not affiliated with, sponsored by or endorsed by Twitch Interactive, Inc.
-  It is also not affiliated with 7TV, BetterTTV, FrankerFaceZ, recent-messages.robotty.de, uguu.se, Catbox or tmpfiles.org.</small></p>
+  It is also not affiliated with 7TV, BetterTTV, FrankerFaceZ, recent-messages.robotty.de, tmp0.cc, uguu.se or tmpfiles.org.</small></p>
   <p><small><a href="index.html">Home page</a></small></p>
 </main>
 </body>

@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>Curlytail: Privacy Policy</h1>
-  <p><small>Date of this policy: 2026-12-02</small></p>
+  <p><small>Date of this policy: 2026-12-10</small></p>
 
   <p>This is the privacy policy of the Android app Curlytail. An earlier name of the app was Gecko TV.
   Curlytail shows Twitch chat and live streams. This policy applies to the version of the app on Google Play.</p>
@@ -50,12 +50,13 @@
   <p>The app keeps this data in its private storage on your phone:</p>
   <ul>
     <li><strong>The login token.</strong> Only if you log in. The app encrypts the token with a key in the Android Keystore. The token is not part of an Android backup or a transfer to a new phone.</li>
-    <li><strong>Your settings.</strong> For example the theme, the text size, the picture host you chose and your answer to its notice.</li>
+    <li><strong>Your settings.</strong> For example the theme, the text size, the picture host you chose, the keep time for tmp0.cc and your answer to the notice of each host.</li>
     <li><strong>Your chats.</strong> The chat that was open last, and your list of favourite channels.</li>
     <li><strong>Emote and badge lists.</strong> The lists of the channels that you opened, and the emotes that you used recently.</li>
     <li><strong>A picture cache.</strong> Emote and badge pictures, so that they load faster.</li>
     <li><strong>A copy of a picture that you upload.</strong> The app makes a cleaned copy before the upload. The copy is in the cache of the app.</li>
     <li><strong>Your block list.</strong> Users that you block in the app stay hidden on your phone.</li>
+    <li><strong>The text-to-speech key and settings.</strong> Only if you set up text-to-speech. The app encrypts your Google Cloud API key with a key in the Android Keystore. The API key is not part of an Android backup or a transfer to a new phone. The text-to-speech settings and the voices that you chose for chatters are kept with your other settings.</li>
     <li><strong>Sign-in restore.</strong> When you log in on Google Play, the app asks Android Credential Manager to store a restore key containing only your public Twitch user id and login name (never your login token) so a new phone can offer to sign you back in. When screen-lock cloud backup is enabled on your phone, Google Play Services backs up this key end-to-end encrypted; otherwise it stays for direct device-to-device transfer only. Logging out or choosing &quot;Not now&quot; deletes this key.</li>
   </ul>
   <p>The app does not keep a record of the chat messages that you read. General Android cloud backup is turned off for the app.
@@ -65,6 +66,7 @@
   <h3 id="delete">How to delete this data</h3>
   <ul>
     <li><strong>Log out</strong> (Settings in the app). This removes the login token from the phone, clears the sign-in restore key, and clears any Twitch video player WebView cookies and web storage. The app also asks Twitch to cancel the token. To be sure, also do the step in section 8. Your local settings and lists stay.</li>
+    <li><strong>Remove the text-to-speech key</strong> (Settings, Text-to-speech, Remove). Log out does not remove this key.</li>
     <li><strong>Clear the app data</strong> (Android Settings, Apps, Curlytail, Storage, Clear storage). This removes all data of the app from the phone.</li>
     <li><strong>Uninstall the app.</strong> This also removes all data of the app from the phone.</li>
   </ul>
@@ -108,18 +110,36 @@
 
   <h3>Picture hosts (only when you upload a picture)</h3>
   <p>You can upload a picture to put a link to it in chat. The app contacts a picture host only when you do this.
-  You choose the host in Settings: uguu.se, litterbox.catbox.moe or tmpfiles.org.</p>
+  You choose the host in Settings: tmp0.cc (the default), uguu.se or tmpfiles.org.
+  Before the first upload to a host, the app shows you the facts below for that host and asks you.</p>
   <ul>
     <li>Before the upload, the app removes the metadata of the picture, for example the location, the camera data and comments. The colour profile stays. If the app cannot remove the metadata, it does not upload the picture.</li>
     <li>The host receives the cleaned picture, your IP address and a header that names the app. The app gives the picture a random file name. The app does not send your Twitch name or your login token.</li>
-    <li>The host keeps the picture for a limited time: uguu.se 3 hours, tmpfiles.org 24 hours, litterbox 1 to 72 hours (you choose; the default is 12 hours). uguu.se and litterbox say that they store your IP address with the upload. The tmpfiles.org terms do not say if it stores the IP address.</li>
+    <li>The host keeps the picture for a limited time: tmp0.cc 1 hour to 3 days (you choose; the default is 12 hours), uguu.se 3 hours, tmpfiles.org 24 hours.</li>
+    <li>uguu.se and tmpfiles.org store your IP address. uguu.se says that it stores the IP address with the upload. The tmpfiles.org terms do not say, so the app treats it as a host that stores it.
+    tmp0.cc says that it does not store your IP address: it never writes the address to its database and keeps only a keyed hash of it in memory for a short time.</li>
+    <li>If the host does not answer, the app asks you before it sends the picture to the next host in the list. The app never sends a picture to a second host without your answer.</li>
     <li>The app cannot delete a picture from a host.</li>
     <li>Anyone who has the link can see the picture. When you send the link in chat, the link is public.</li>
   </ul>
   <p>Policies and rules:
+    <a href="https://tmp0.cc/">tmp0.cc</a> (privacy policy and terms at the foot of its page; what it keeps:
+    <a href="https://tmp0.cc/blog/what-we-count-and-what-we-throw-away">What we count, and what we throw away</a>),
     <a href="https://uguu.se/faq">uguu.se</a>,
-    <a href="https://litterbox.catbox.moe/faq.php">litterbox</a> (<a href="https://catbox.moe/legal.php">Catbox legal page</a>),
     <a href="https://tmpfiles.org/tos">tmpfiles.org</a>.</p>
+
+  <h3>Google Cloud Text-to-Speech (only if you turn on text-to-speech)</h3>
+  <p>The app can read chat aloud with Google Cloud Text-to-Speech. This is off when you install the app, and it works only
+  with your own Google Cloud API key, which you enter in Settings, Text-to-speech.</p>
+  <ul>
+    <li>When you save a key, the app sends a fixed test sentence with the key to Google Cloud to check the key.</li>
+    <li>While text-to-speech is on, the app sends the text of each new chat message that it reads aloud to Google Cloud, with your API key and the chosen voice.
+    When "Say username" is on, the text starts with the display name of the person who wrote the message.
+    The settings can skip emotes, links, commands, your own messages and users that you choose.</li>
+    <li>The app does not send your Twitch login token to Google Cloud. The developer receives nothing.</li>
+    <li>The requests run on your own Google Cloud account, by the Google Cloud terms that you accepted. Any cost is on that account.</li>
+  </ul>
+  <p>Policy: <a href="https://cloud.google.com/terms/cloud-privacy-notice">Google Cloud Privacy Notice</a>.</p>
 
   <h3>Your browser</h3>
   <p>The app opens some pages in the browser of your phone: the Twitch login page, Twitch pages such as the
@@ -175,7 +195,7 @@
   <p>For questions about this policy, write to: <a href="mailto:b.s.sloth@gmail.com">b.s.sloth@gmail.com</a></p>
 
   <p><small>Curlytail is not affiliated with, sponsored by or endorsed by Twitch Interactive, Inc.
-  It is also not affiliated with 7TV, BetterTTV, FrankerFaceZ, recent-messages.robotty.de, uguu.se, Catbox or tmpfiles.org.</small></p>
+  It is also not affiliated with 7TV, BetterTTV, FrankerFaceZ, recent-messages.robotty.de, tmp0.cc, uguu.se, tmpfiles.org or Google.</small></p>
   <p><small><a href="index.html">Home page</a></small></p>
 </main>
 </body>

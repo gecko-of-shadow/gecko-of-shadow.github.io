@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>Curlytail: Privacy Policy</h1>
-  <p><small>Date of this policy: 2026-12-10</small></p>
+  <p><small>Updated December 16, 2026</small></p>
 
   <p>This is the privacy policy of the Android app Curlytail. An earlier name of the app was Gecko TV.
   Curlytail shows Twitch chat and live streams. This policy applies to the version of the app on Google Play.</p>
@@ -32,6 +32,7 @@
       <li>The developer has no server. The developer receives no data from the app.</li>
       <li>The app itself has no ads software, no analytics and no crash reporter. When you watch a stream, the official Twitch video player can play Twitch ads.</li>
       <li>The app sends data directly from your phone to Twitch and to a small number of other services. This policy names each one.</li>
+      <li>Uploading a picture shares it with a third party before you send a chat message. <a href="#picture-hosts">Read how uploads work</a>.</li>
       <li>Login with Twitch is optional.</li>
       <li>The app has one permission: internet access.</li>
     </ul>
@@ -50,11 +51,13 @@
   <p>The app keeps this data in its private storage on your phone:</p>
   <ul>
     <li><strong>The login token.</strong> Only if you log in. The app encrypts the token with a key in the Android Keystore. The token is not part of an Android backup or a transfer to a new phone.</li>
-    <li><strong>Your settings.</strong> For example the theme, the text size, the picture host you chose, the keep time for tmp0.cc and your answer to the notice of each host.</li>
+    <li><strong>Your settings.</strong> These include the theme, text size, words and usernames you highlight or filter, your picture host and timer, and which hosts you have approved.</li>
     <li><strong>Your chats.</strong> The chat that was open last, and your list of favourite channels.</li>
+    <li><strong>Nicknames and notes.</strong> Curlytail stores these on your phone, separately for each Twitch account and for guests. They stay there when you log out. The app excludes them from Android backup, device transfer and settings files. You can edit or remove them on the person's card.</li>
+    <li><strong>Sent messages.</strong> For message recall, Curlytail keeps up to 20 recent sends per chat in memory. It clears them when you change accounts. Recalling a message puts it in your draft.</li>
     <li><strong>Emote and badge lists.</strong> The lists of the channels that you opened, and the emotes that you used recently.</li>
     <li><strong>A picture cache.</strong> Emote and badge pictures, so that they load faster.</li>
-    <li><strong>A copy of a picture that you upload.</strong> The app makes a cleaned copy before the upload. The copy is in the cache of the app.</li>
+    <li><strong>A copy of a picture that you upload.</strong> Curlytail uses its private cache to prepare the picture and removes temporary files after the upload finishes, fails or is cancelled.</li>
     <li><strong>Your block list.</strong> Users that you block in the app stay hidden on your phone.</li>
     <li><strong>The text-to-speech key and settings.</strong> Only if you set up text-to-speech. The app encrypts your Google Cloud API key with a key in the Android Keystore. The API key is not part of an Android backup or a transfer to a new phone. The text-to-speech settings and the voices that you chose for chatters are kept with your other settings.</li>
     <li><strong>Sign-in restore.</strong> When you log in on Google Play, the app asks Android Credential Manager to store a restore key containing only your public Twitch user id and login name (never your login token) so a new phone can offer to sign you back in. When screen-lock cloud backup is enabled on your phone, Google Play Services backs up this key end-to-end encrypted; otherwise it stays for direct device-to-device transfer only. Logging out or choosing &quot;Not now&quot; deletes this key.</li>
@@ -62,6 +65,13 @@
   <p>The app does not keep a record of the chat messages that you read. General Android cloud backup is turned off for the app.
   If you move to a new phone with the Android transfer tool, Android can copy the settings and the lists.
   Android does not copy the login token.</p>
+
+  <h3>Optional settings files</h3>
+  <p>If you export settings, you choose the destination in Android's file picker. Anyone with access to the file can read it.
+  It can include usernames and words from your highlights and filters, display and speech preferences, privacy switches and upload settings.
+  It excludes login details, keys, archive addresses, notes, nicknames, messages and host approvals.
+  The app asks before applying an import. If you choose a cloud drive, that provider handles the file under its own policy.
+  Clearing app storage or uninstalling Curlytail leaves exported files in place. Delete them separately where you saved them.</p>
 
   <h3 id="delete">How to delete this data</h3>
   <ul>
@@ -81,7 +91,7 @@
     <li><strong>Chat.</strong> When you open a chat, the app connects to the Twitch chat server and sends the channel name. If you are logged in, the app also sends your login token and your Twitch name. If you are not logged in, the connection is anonymous and read-only.</li>
     <li><strong>Messages that you send are public on Twitch.</strong> Twitch, the people in that chat and other services that read Twitch chat can see and keep them. The app cannot take a sent message back.</li>
     <li><strong>Login.</strong> If you log in, the app gets a code from Twitch. You enter the code on twitch.tv/activate in your browser. You give your Twitch password only to Twitch in the browser. The app never sees your password. Twitch then gives the app a login token.</li>
-    <li><strong>Twitch API.</strong> With the token, the app asks Twitch for your account name and id, your subscriber/follower emotes, and the channels that you follow. If you are a moderator and use the moderator tools, the app sends those actions to Twitch (for example a timeout, ban, unban, warning, deleted message, chat mode change, or blocked term) and receives AutoMod and moderator action events.</li>
+    <li><strong>Twitch API.</strong> With the token, the app asks Twitch for your account name and id, your subscriber/follower emotes, and the channels that you follow. When you open stream details, the app may ask Twitch for the channel’s title, category, start time and viewer count. If you are a moderator and use the moderator tools, the app sends those actions to Twitch (for example a timeout, ban, unban, warning, deleted message, chat mode change, or blocked term) and receives AutoMod and moderator action events.</li>
     <li><strong>Pictures.</strong> The app loads Twitch emotes, badges and channel pictures from Twitch picture servers.</li>
   </ul>
   <p>Policy: <a href="https://legal.twitch.com/legal/privacy-notice/">Twitch Privacy Notice</a>.</p>
@@ -108,25 +118,21 @@
   chat messages when recent-messages.robotty.de has no older lines. None is set up when you install the app, and no request
   is sent unless you add one.</p>
 
-  <h3>Picture hosts (only when you upload a picture)</h3>
-  <p>You can upload a picture to put a link to it in chat. The app contacts a picture host only when you do this.
-  You choose the host in Settings: tmp0.cc (the default), uguu.se or tmpfiles.org.
-  Before the first upload to a host, the app shows you the facts below for that host and asks you.</p>
+  <h3 id="picture-hosts">Picture uploads</h3>
+  <p><strong>Uploading is optional.</strong> Starting with version 0.3.0-m9, the default host is BasePic. You can choose ImgDB instead in Settings.
+  Both are independent third parties. Curlytail asks before your first upload to each host and remembers that choice for future uploads to that host.
+  Approvals for older hosts do not carry over.</p>
   <ul>
-    <li>Before the upload, the app removes the metadata of the picture, for example the location, the camera data and comments. The colour profile stays. If the app cannot remove the metadata, it does not upload the picture.</li>
-    <li>The host receives the cleaned picture, your IP address and a header that names the app. The app gives the picture a random file name. The app does not send your Twitch name or your login token.</li>
-    <li>The host keeps the picture for a limited time: tmp0.cc 1 hour to 3 days (you choose; the default is 12 hours), uguu.se 3 hours, tmpfiles.org 24 hours.</li>
-    <li>uguu.se and tmpfiles.org store your IP address. uguu.se says that it stores the IP address with the upload. The tmpfiles.org terms do not say, so the app treats it as a host that stores it.
-    tmp0.cc says that it does not store your IP address: it never writes the address to its database and keeps only a keyed hash of it in memory for a short time.</li>
-    <li>If the host does not answer, the app asks you before it sends the picture to the next host in the list. The app never sends a picture to a second host without your answer.</li>
-    <li>The app cannot delete a picture from a host.</li>
-    <li>Anyone who has the link can see the picture. When you send the link in chat, the link is public.</li>
+    <li><strong>Before upload.</strong> Curlytail strips GPS location, camera tags and comments from a copy. If it cannot prepare the copy, it stops. Rotation, colour profiles and resolution can remain. Check the picture itself for visible personal information.</li>
+    <li><strong>What leaves your phone.</strong> The host receives the prepared picture, your IP address and a header identifying Curlytail. The app sends a random filename to BasePic and no filename to ImgDB. It does not send your original filename, Twitch username or login token as upload details.</li>
+    <li><strong>BasePic.</strong> Curlytail requests deletion after 24 hours. BasePic records your IP address and file details. Its operators receive upload notifications that include your IP address. See the <a href="https://basepic.com/privacy">BasePic privacy policy</a>.</li>
+    <li><strong>ImgDB.</strong> Curlytail requests deletion after 12 hours by default. You can choose 1 hour, 12 hours, 24 hours or 3 days. ImgDB logs your IP address, the app identifier, a fingerprint it derives from those two values and the stored filename. See the <a href="https://imgdb.io/privacy">ImgDB privacy policy</a>.</li>
+    <li><strong>Trying another host.</strong> If the first upload fails, Curlytail asks before trying the other host, even if you approved that host in the past. Agreeing to a retry applies only to that picture. A host may already have received a copy even if its reply never arrives.</li>
+    <li><strong>Who can see it.</strong> Uploading happens before you send a message. Curlytail puts the link in your draft. Anyone with that link can view, save or share the picture. Sending the link in chat makes it public. Clearing your draft does not undo the upload.</li>
+    <li><strong>Deletion.</strong> You cannot delete an uploaded picture through Curlytail. The host controls expiry. Copies and access logs may remain after that time. Contact the host for help removing a picture.</li>
   </ul>
-  <p>Policies and rules:
-    <a href="https://tmp0.cc/">tmp0.cc</a> (privacy policy and terms at the foot of its page; what it keeps:
-    <a href="https://tmp0.cc/blog/what-we-count-and-what-we-throw-away">What we count, and what we throw away</a>),
-    <a href="https://uguu.se/faq">uguu.se</a>,
-    <a href="https://tmpfiles.org/tos">tmpfiles.org</a>.</p>
+  <p><strong>Earlier versions.</strong> If Settings still lists tmp0.cc, uguu.se or tmpfiles.org, your version uses those providers.
+  Check the host and retention notice in your app before uploading. The new timers above apply only to BasePic and ImgDB.</p>
 
   <h3>Google Cloud Text-to-Speech (only if you turn on text-to-speech)</h3>
   <p>The app can read chat aloud with Google Cloud Text-to-Speech. This is off when you install the app, and it works only
@@ -135,7 +141,7 @@
     <li>When you save a key, the app sends a fixed test sentence with the key to Google Cloud to check the key.</li>
     <li>While text-to-speech is on, the app sends the text of each new chat message that it reads aloud to Google Cloud, with your API key and the chosen voice.
     When "Say username" is on, the text starts with the display name of the person who wrote the message.
-    The settings can skip emotes, links, commands, your own messages and users that you choose.</li>
+    Speech settings can skip emotes, links, commands, your own messages and users that you choose. Speech may still read messages hidden by a display filter.</li>
     <li>The app does not send your Twitch login token to Google Cloud. The developer receives nothing.</li>
     <li>The requests run on your own Google Cloud account, by the Google Cloud terms that you accepted. Any cost is on that account.</li>
   </ul>
@@ -195,7 +201,7 @@
   <p>For questions about this policy, write to: <a href="mailto:b.s.sloth@gmail.com">b.s.sloth@gmail.com</a></p>
 
   <p><small>Curlytail is not affiliated with, sponsored by or endorsed by Twitch Interactive, Inc.
-  It is also not affiliated with 7TV, BetterTTV, FrankerFaceZ, recent-messages.robotty.de, tmp0.cc, uguu.se, tmpfiles.org or Google.</small></p>
+  It is also not affiliated with 7TV, BetterTTV, FrankerFaceZ, recent-messages.robotty.de, BasePic, ImgDB or Google.</small></p>
   <p><small><a href="index.html">Home page</a></small></p>
 </main>
 </body>
